@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button Component Preview</title>
+
+  <!-- React and ReactDOM -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+
+  <!-- Babel to compile JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f7f9fc;
+    }
+
+    .grid-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .header-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 1fr 1fr;
+      gap: 24px;
+      color: #6b7280;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+  </style>
+</head>
+
+<body class="p-12 text-gray-800">
+
+  <div class="max-w-5xl mx-auto bg-white p-10 rounded-2xl shadow-sm border border-gray-100">
+    <h1 class="text-3xl font-bold mb-2">Button Preview</h1>
+    <p class="text-gray-500 mb-10">All variants modeled precisely after Figma. Now with Loading animations!</p>
+
+    <div id="root"></div>
+  </div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // INLINED BUTTON COMPONENT TO AVOID BROWSER CORS ISSUES WITH LOCAL FILES
+    function Button({
+      className = "",
+      hasIconEnd = false,
+      hasIconStart = false,
+      iconEnd = null,
+      iconStart = null,
+      label = "Button",
+      size = "Medium",
+      state = "Default",
+      variant = "Primary",
+      isLoading = false,
+      ...props
+    }) {
+      const isDisabled = state === "Disabled" || isLoading;
+      const isNeutralAndDefault = variant === "Neutral" && state === "Default";
+      const isNeutralAndDefaultAndMedium = variant === "Neutral" && state === "Default" && size === "Medium";
+      const isNeutralAndDefaultAndSmall = variant === "Neutral" && state === "Default" && size === "Small";
+      const isNeutralAndHover = variant === "Neutral" && state === "Hover";
+      const isNeutralAndHoverAndMedium = variant === "Neutral" && state === "Hover" && size === "Medium";
+      const isNeutralAndHoverAndSmall = variant === "Neutral" && state === "Hover" && size === "Small";
+      const isPrimaryAndDefaultAndSmall = variant === "Primary" && state === "Default" && size === "Small";
+      const isPrimaryAndHoverAndMedium = variant === "Primary" && state === "Hover" && size === "Medium";
+      const isPrimaryAndHoverAndSmall = variant === "Primary" && state === "Hover" && size === "Small";
+      const isPrimaryAndIsDefaultOrHover = variant === "Primary" && ["Default", "Hover"].includes(state);
+      const isSubtleAndDefaultAndMedium = variant === "Subtle" && state === "Default" && size === "Medium";
+      const isSubtleAndDefaultAndSmall = variant === "Subtle" && state === "Default" && size === "Small";
+      const isSubtleAndHover = variant === "Subtle" && state === "Hover";
+      const isSubtleAndHoverAndMedium = variant === "Subtle" && state === "Hover" && size === "Medium";
+      const isSubtleAndHoverAndSmall = variant === "Subtle" && state === "Hover" && size === "Small";
+
+      const imgStar = "https://www.svgrepo.com/show/528612/star.svg";
+      const imgX = "https://www.svgrepo.com/show/528802/x.svg";
+
+      const spinnerColor = isPrimaryAndIsDefaultOrHover ? "text-white" : "text-[#1e1e1e]";
+
+      return (
+        <button
+          className={`content-stretch flex gap-[var(--sds-size-space-200,8px)] items-center justify-center overflow-clip relative rounded-[var(--sds-size-radius-200,8px)] transition-all ${isDisabled ? "cursor-not-allowed " : "cursor-pointer active:scale-95 "
+            } ${isSubtleAndHoverAndSmall ? "border-[length:var(--sds-size-stroke-border,1px)] border-[var(--sds-color-border-default-default,#d9d9d9)] border-solid p-[var(--sds-size-space-200,8px)]" :
+              isSubtleAndDefaultAndSmall ? "p-[var(--sds-size-space-200,8px)]" :
+                isNeutralAndHoverAndSmall ? "bg-[var(--sds-color-background-neutral-tertiary-hover,#cdcdcd)] border-[length:var(--sds-size-stroke-border,1px)] border-[var(--sds-color-border-neutral-secondary,#767676)] border-solid p-[var(--sds-size-space-200,8px)]" :
+                  isNeutralAndDefaultAndSmall ? "bg-[var(--sds-color-background-neutral-tertiary,#e3e3e3)] border-[length:var(--sds-size-stroke-border,1px)] border-[var(--sds-color-border-neutral-secondary,#767676)] border-solid p-[var(--sds-size-space-200,8px)]" :
+                    state === "Disabled" && size === "Small" ? "bg-[var(--sds-color-background-disabled-default,#d9d9d9)] border-[length:var(--sds-size-stroke-border,1px)] border-[var(--sds-color-border-disabled-default,#b3b3b3)] border-solid p-[var(--sds-size-space-200,8px)]" :
+                      isPrimaryAndHoverAndSmall ? "bg-[var(--sds-color-background-brand-hover,#1e1e1e)] border-[length:var(--sds-size-stroke-border,1px)] border-[var(--sds-color-border-brand-default,#2c2c2c)] border-solid p-[var(--sds-size-space-200,8px)]" :
+                        isPrimaryAndDefaultAndSmall ? "bg-[var(--sds-color-background-brand-default,#2c2c2c)] border-[length:var(--sds-size-stroke-border,1px)] border-[var(--sds-color-border-brand-default,#2c2c2c)] border-solid p-[var(--sds-size-space-200,8px)]" :
+                          isSubtleAndHoverAndMedium ? "border-[length:var(--sds-size-stroke-border,1px)] border-[var(--sds-color-border-default-default,#d9d9d9)] border-solid p-[var(--sds-size-space-300,12px)]" :
+                            isSubtleAndDefaultAndMedium ? "p-[var(--sds-size-space-300,12px)]" :
+                              isNeutralAndHoverAndMedium ? "bg-[var(--sds-color-background-neutral-tertiary-hover,#cdcdcd)] border-[length:var(--sds-size-stroke-border,1px)] border-[var(--sds-color-border-neutral-secondary,#767676)] border-solid p-[var(--sds-size-space-300,12px)]" :
+                                isNeutralAndDefaultAndMedium ? "bg-[var(--sds-color-background-neutral-tertiary,#e3e3e3)] border-[length:var(--sds-size-stroke-border,1px)] border-[var(--sds-color-border-neutral-secondary,#767676)] border-solid p-[var(--sds-size-space-300,12px)]" :
+                                  state === "Disabled" && size === "Medium" ? "bg-[var(--sds-color-background-disabled-default,#d9d9d9)] border-[length:var(--sds-size-stroke-border,1px)] border-[var(--sds-color-border-disabled-default,#b3b3b3)] border-solid p-[var(--sds-size-space-300,12px)]" :
+                                    isPrimaryAndHoverAndMedium ? "bg-[var(--sds-color-background-brand-hover,#1e1e1e)] border-[length:var(--sds-size-stroke-border,1px)] border-[var(--sds-color-border-brand-default,#2c2c2c)] border-solid p-[var(--sds-size-space-300,12px)]" :
+                                      "bg-[var(--sds-color-background-brand-default,#2c2c2c)] border-[length:var(--sds-size-stroke-border,1px)] border-[var(--sds-color-border-brand-default,#2c2c2c)] border-solid p-[var(--sds-size-space-300,12px)]"
+            } ${isLoading ? 'opacity-90' : ''} ${className}`}
+          disabled={isDisabled}
+          {...props}
+        >
+          {isLoading ? (
+            <div className="overflow-clip relative shrink-0 size-[16px] flex items-center justify-center">
+              <svg className={`animate-spin h-3.5 w-3.5 ${spinnerColor}`} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+            </div>
+          ) : hasIconStart ? (
+            iconStart || (
+              <div className="overflow-clip relative shrink-0 size-[16px] flex items-center justify-center">
+                <img alt="" className="block max-w-[12px] size-full" style={{ filter: isPrimaryAndIsDefaultOrHover ? 'invert(1)' : 'none' }} src={imgStar} />
+              </div>
+            )
+          ) : null}
+
+          <p className={`font-[family-name:var(--sds-typography-body-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-body-font-weight-regular,400)] leading-none not-italic relative shrink-0 text-[length:var(--sds-typography-body-size-medium,16px)] whitespace-nowrap ${isDisabled ? "text-[color:var(--sds-color-text-disabled-on-disabled,#b3b3b3)]" :
+              isPrimaryAndIsDefaultOrHover ? "text-[color:var(--sds-color-text-brand-on-brand,#f5f5f5)]" :
+                isSubtleAndDefaultAndMedium ? "text-[color:var(--sds-color-text-neutral-default,#303030)]" :
+                  "text-[color:var(--sds-color-text-default-default,#1e1e1e)]"
+            }`}>
+            {label}
+          </p>
+
+          {!isLoading && hasIconEnd && (
+            iconEnd || (
+              <div className="overflow-clip relative shrink-0 size-[16px] flex items-center justify-center">
+                <img alt="" className="block max-w-[12px] size-full" style={{ filter: isPrimaryAndIsDefaultOrHover ? 'invert(1)' : 'none' }} src={imgX} />
+              </div>
+            )
+          )}
+        </button>
+      );
+    }
+
+    // APP
+    function App() {
+      const [loading1, setLoading1] = useState(false);
+      const [loading2, setLoading2] = useState(false);
+
+      const handleClick1 = () => {
+        setLoading1(true);
+        setTimeout(() => setLoading1(false), 2000);
+      };
+
+      const handleClick2 = () => {
+        setLoading2(true);
+        setTimeout(() => setLoading2(false), 2000);
+      };
+
+      return (
+        <div>
+          <div className="bg-blue-50 border border-blue-100 rounded-lg p-6 mb-8 mt-4 flex gap-4 items-center">
+            <div className="text-gray-700 font-medium whitespace-nowrap text-sm">Interactive Demo (Click to Load):</div>
+            <Button variant="Primary" state="Default" label="Upload File" isLoading={loading1} onClick={handleClick1} />
+            <Button variant="Neutral" state="Default" label="Save Draft" isLoading={loading2} onClick={handleClick2} />
+          </div>
+
+          <div className="header-row">
+            <div>Variant</div>
+            <div>Default</div>
+            <div>Hover</div>
+            <div>Disabled</div>
+          </div>
+
+          <div className="grid-row">
+            <div className="font-semibold text-gray-700">Primary</div>
+            <div><Button variant="Primary" state="Default" /></div>
+            <div><Button variant="Primary" state="Hover" /></div>
+            <div><Button variant="Primary" state="Disabled" /></div>
+          </div>
+
+          <div className="grid-row">
+            <div className="font-semibold text-gray-700">Neutral</div>
+            <div><Button variant="Neutral" state="Default" /></div>
+            <div><Button variant="Neutral" state="Hover" /></div>
+            <div><Button variant="Neutral" state="Disabled" /></div>
+          </div>
+
+          <div className="grid-row border-b pb-8 border-gray-100">
+            <div className="font-semibold text-gray-700">Subtle</div>
+            <div><Button variant="Subtle" state="Default" /></div>
+            <div><Button variant="Subtle" state="Hover" /></div>
+            <div><Button variant="Subtle" state="Disabled" /></div>
+          </div>
+
+          <h3 className="text-xl font-bold mt-8 mb-4">Other Combinations</h3>
+
+          <div className="grid-row">
+            <div className="font-semibold text-gray-700 text-sm">Icons (Start/End)</div>
+            <div><Button variant="Primary" hasIconStart label="With Icon" /></div>
+            <div><Button variant="Neutral" hasIconEnd label="Next" /></div>
+            <div><Button variant="Subtle" hasIconStart hasIconEnd label="Options" /></div>
+          </div>
+
+          <div className="grid-row">
+            <div className="font-semibold text-gray-700 text-sm">Small Size</div>
+            <div><Button variant="Primary" size="Small" /></div>
+            <div><Button variant="Neutral" size="Small" /></div>
+            <div><Button variant="Subtle" size="Small" /></div>
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+
+</html>
